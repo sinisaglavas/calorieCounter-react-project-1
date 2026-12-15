@@ -1,25 +1,26 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from 'react';
+import 'bootstrap/dist/css/bootstrap.min.css';
+import MealForm from './Components/MealForm';
 
 function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+    const [meals, setMeals] = useState([]);
+    const [errorMessage, setErrorMessage] = useState("");
+
+    function handleAddMeal(newMeal) {
+        setErrorMessage("");
+        setMeals(currentMeals => [...currentMeals, ...newMeal]);
+    }
+
+    function handleError(message) {
+        setErrorMessage(message);
+    }
+
+    return (
+        <>
+            <MealForm onAddMeal={handleAddMeal} onError={handleError} />
+            {errorMessage && <p className="text-danger">{errorMessage}</p>}
+        </>
+    );
 }
 
 export default App;
