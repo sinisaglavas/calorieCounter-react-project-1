@@ -6,7 +6,7 @@ function MealItem({ meal, deleteMeal }) {
             <td>{meal.name}</td>
             <td>{meal.calories}</td>
             <td>{meal.mealType}</td>
-            <td><button onClick={() => deleteMeal(meal.id)}>Delete</button></td>
+            <td><button className="btn btn-danger btn-sm" onClick={() => deleteMeal(meal.id)}>Delete</button></td>
         </tr>
     )
 }

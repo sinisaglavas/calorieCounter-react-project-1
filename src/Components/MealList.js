@@ -1,11 +1,16 @@
 import MealItem from "./MealItem";
 
-function MealList({ totalMeals, deleteMeal}) {
+function MealList({ totalMeals, deleteMeal }) {
     if (totalMeals.length === 0) {
-        return <p>Meals list is empty</p>
+        return (
+            <div className="d-flex justify-content-center align-items-center text-center w-100"
+                style={{ minHeight: "200px" }}>
+                <p className="mb-0 text-secondary">Meals list is empty</p>
+            </div>
+        )
     }
     return (
-        <table>
+        <table className="table mt-1">
             <tbody>
             <tr>
                 <th>Id</th>
