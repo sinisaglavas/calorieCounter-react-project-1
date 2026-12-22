@@ -3,12 +3,37 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import MealForm from './Components/MealForm';
 import MealList from './Components/MealList';
 import CaloriesSummary from "./Components/CaloriesSummary";
+import MealTypeSummary from "./Components/MealTypeSummary";
+
+const mealTypes = [
+    { value: "breakfast", label: "Breakfast" },
+    { value: "lunch", label: "Lunch" },
+    { value: "dinner", label: "Dinner" },
+    { value: "snack", label: "Snack" },
+];
 
 function App() {
     const [meals, setMeals] = useState([]);
     const [mealError, setMealError] = useState("");
     const [goalError, setGoalError] = useState("");
     const [dailyGoal, setDailyGoal] = useState(2000);
+
+    function getMealTypeCalories(meals, selectedMealType) {
+        let totalMealTypeCalories = 0;
+        meals.forEach(meal => {
+            if (meal.mealType === selectedMealType) {
+                totalMealTypeCalories += meal.calories;
+            }
+        });
+
+        return totalMealTypeCalories;
+    }
+
+    const mealTypeCalories = mealTypes.map((type) => ({
+        value: type.value,
+        label: type.label,
+        calories: getMealTypeCalories(meals, type.value),
+    }));
 
     function handleDailyGoal(newDailyGoal){
         if (newDailyGoal < 500 || newDailyGoal > 5000 || Number.isNaN(newDailyGoal)) {
@@ -81,7 +106,11 @@ function App() {
                                 {goalError && <p className="text-danger">{goalError}</p>}
                             </div>
                         </div>
-
+                        <div className="row">
+                            <div className="col-md">
+                                <MealTypeSummary  mealTypeCalories={mealTypeCalories} />
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
