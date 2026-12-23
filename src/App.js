@@ -3,12 +3,37 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import MealForm from './Components/MealForm';
 import MealList from './Components/MealList';
 import CaloriesSummary from "./Components/CaloriesSummary";
+import MealTypeSummary from "./Components/MealTypeSummary";
+
+const mealTypes = [
+    { value: "breakfast", label: "Breakfast" },
+    { value: "lunch", label: "Lunch" },
+    { value: "dinner", label: "Dinner" },
+    { value: "snack", label: "Snack" },
+];
 
 function App() {
     const [meals, setMeals] = useState([]);
     const [mealError, setMealError] = useState("");
     const [goalError, setGoalError] = useState("");
     const [dailyGoal, setDailyGoal] = useState(2000);
+
+    function getMealTypeCalories(meals, selectedMealType) {
+        let totalMealTypeCalories = 0;
+        meals.forEach(meal => {
+            if (meal.mealType === selectedMealType) {
+                totalMealTypeCalories += meal.calories;
+            }
+        });
+
+        return totalMealTypeCalories;
+    }
+
+    const mealTypeCalories = mealTypes.map((type) => ({
+        value: type.value,
+        label: type.label,
+        calories: getMealTypeCalories(meals, type.value),
+    }));
 
     function handleDailyGoal(newDailyGoal){
         if (newDailyGoal < 500 || newDailyGoal > 5000 || Number.isNaN(newDailyGoal)) {
@@ -62,26 +87,31 @@ function App() {
                 <div className="row mt-3">
                     <div className="col-md-8 border-end pe-4">
                         <div className="row">
-                            <div className="text-center"><h6>Meal Form and Meal List</h6></div>
                             <div className="col-md-4">
+                                <div className="text-center"><h6>Meal Form</h6></div>
                                 <MealForm onAddMeal={handleAddMeal} onError={handleMealError} />
                                 {mealError && <p className="text-danger">{mealError}</p>}
                             </div>
                             <div className="col-md">
+                                <div className="text-center"><h6>Meal List</h6></div>
                                 <MealList totalMeals={meals} deleteMeal={deleteMeal} />
                             </div>
                         </div>
                     </div>
                     <div className="col-md ps-4">
                         <div className="row">
-                            <div className="text-center"><h6>Meal Statistics</h6></div>
                             <div className="col-md">
+                                <div className="text-center"><h6>Meal Statistics</h6></div>
                                 <CaloriesSummary totalCalories={totalCalories} dailyGoal={dailyGoal}
                                     remainingCalories={remainingCalories} percentage={percentage} onDailyGoalChange={handleDailyGoal}/>
                                 {goalError && <p className="text-danger">{goalError}</p>}
                             </div>
                         </div>
-
+                        <div className="row">
+                            <div className="col-md">
+                                <MealTypeSummary  mealTypeCalories={mealTypeCalories} />
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
