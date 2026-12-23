@@ -87,20 +87,21 @@ function App() {
                 <div className="row mt-3">
                     <div className="col-md-8 border-end pe-4">
                         <div className="row">
-                            <div className="text-center"><h6>Meal Form and Meal List</h6></div>
                             <div className="col-md-4">
+                                <div className="text-center"><h6>Meal Form</h6></div>
                                 <MealForm onAddMeal={handleAddMeal} onError={handleMealError} />
                                 {mealError && <p className="text-danger">{mealError}</p>}
                             </div>
                             <div className="col-md">
+                                <div className="text-center"><h6>Meal List</h6></div>
                                 <MealList totalMeals={meals} deleteMeal={deleteMeal} />
                             </div>
                         </div>
                     </div>
                     <div className="col-md ps-4">
                         <div className="row">
-                            <div className="text-center"><h6>Meal Statistics</h6></div>
                             <div className="col-md">
+                                <div className="text-center"><h6>Meal Statistics</h6></div>
                                 <CaloriesSummary totalCalories={totalCalories} dailyGoal={dailyGoal}
                                     remainingCalories={remainingCalories} percentage={percentage} onDailyGoalChange={handleDailyGoal}/>
                                 {goalError && <p className="text-danger">{goalError}</p>}
