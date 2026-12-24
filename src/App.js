@@ -18,6 +18,10 @@ function App() {
     const [goalError, setGoalError] = useState("");
     const [dailyGoal, setDailyGoal] = useState(2000);
 
+    function resetMeals() {
+        setMeals([]);
+    }
+
     function getMealTypeCalories(meals, selectedMealType) {
         let totalMealTypeCalories = 0;
         meals.forEach(meal => {
@@ -89,7 +93,7 @@ function App() {
                         <div className="row">
                             <div className="col-md-4">
                                 <div className="text-center"><h6>Meal Form</h6></div>
-                                <MealForm onAddMeal={handleAddMeal} onError={handleMealError} />
+                                <MealForm onAddMeal={handleAddMeal} onError={handleMealError} onResetMeals={resetMeals}/>
                                 {mealError && <p className="text-danger">{mealError}</p>}
                             </div>
                             <div className="col-md">

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-function MealForm({ onAddMeal, onError }) {
+function MealForm({ onAddMeal, onError, onResetMeals }) {
     const [meal, setMeal] = useState("");
     const [calories, setCalories] = useState("");
     const [mealType, setMealType] = useState("");
@@ -47,6 +47,8 @@ function MealForm({ onAddMeal, onError }) {
                 </select>
                 <button className="form-control mt-2 btn btn-secondary" type="submit">Add</button>
             </form>
+
+            <button className="form-control mt-4 btn btn-warning" type="button" onClick={onResetMeals}>New day</button>
 
         </>
     )
