@@ -4,13 +4,8 @@ import MealForm from './Components/MealForm';
 import MealList from './Components/MealList';
 import CaloriesSummary from "./Components/CaloriesSummary";
 import MealTypeSummary from "./Components/MealTypeSummary";
-
-const mealTypes = [
-    { value: "breakfast", label: "Breakfast" },
-    { value: "lunch", label: "Lunch" },
-    { value: "dinner", label: "Dinner" },
-    { value: "snack", label: "Snack" },
-];
+import mealTypes from "./data/mealTypes";
+import MacroSummary from "./Components/MacroSummary";
 
 function App() {
     const [meals, setMeals] = useState([]);
@@ -33,10 +28,10 @@ function App() {
         return totalMealTypeCalories;
     }
 
-    const mealTypeCalories = mealTypes.map((type) => ({
-        value: type.value,
-        label: type.label,
-        calories: getMealTypeCalories(meals, type.value),
+    const mealTypeCalories = mealTypes.map((item) => ({
+        type: item.type,
+        label: item.label,
+        calories: getMealTypeCalories(meals, item.type),
     }));
 
     function handleDailyGoal(newDailyGoal){
@@ -76,6 +71,18 @@ function App() {
         setGoalError(message);
     }
 
+    function getTotalMacronutrients(meals) {
+
+        return meals.reduce((total, meal) => {
+            return {
+                protein: total.protein + (Number(meal.protein) || 0),
+                carbs: total.carbs + (Number(meal.carbs) || 0),
+                fat: total.fat + Number((meal.fat) || 0),
+            };
+        }, {protein: 0, carbs: 0, fat: 0});
+    }
+
+    const totalMacronutrients = getTotalMacronutrients(meals);
     const totalCalories = getTotalCalories(meals);
     const remainingCalories = dailyGoal - totalCalories;
     const percentage = dailyGoal > 0
@@ -91,7 +98,7 @@ function App() {
                 <div className="row mt-3">
                     <div className="col-md-8 border-end pe-4">
                         <div className="row">
-                            <div className="col-md-4">
+                            <div className="col-md-3">
                                 <div className="text-center"><h6>Meal Form</h6></div>
                                 <MealForm onAddMeal={handleAddMeal} onError={handleMealError} onResetMeals={resetMeals}/>
                                 {mealError && <p className="text-danger">{mealError}</p>}
@@ -114,6 +121,7 @@ function App() {
                         <div className="row">
                             <div className="col-md">
                                 <MealTypeSummary  mealTypeCalories={mealTypeCalories} />
+                                <MacroSummary  totalMacronutrients={totalMacronutrients}/>
                             </div>
                         </div>
                     </div>

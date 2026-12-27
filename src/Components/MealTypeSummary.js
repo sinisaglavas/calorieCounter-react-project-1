@@ -15,8 +15,8 @@ function MealTypeSummary({ mealTypeCalories }) {
                 </div>
                 <div className="card-body bg-body-tertiary">
                     {mealTypeCalories.map((mealType) => (
-                        <div key={mealType.value} className="d-flex align-items-center justify-content-between bg-white rounded-2 px-3 py-2 mb-2 shadow-sm">
-                            <span className={`badge ${mealTypeStyles[mealType.value]}`}>
+                        <div key={mealType.type} className="d-flex align-items-center justify-content-between bg-white rounded-2 px-3 py-2 mb-2 shadow-sm">
+                            <span className={`badge ${mealTypeStyles[mealType.type]}`}>
                                 {mealType.label}
                             </span>
                             <strong>{mealType.calories} kcal</strong>

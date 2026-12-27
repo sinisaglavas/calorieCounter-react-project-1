@@ -12,10 +12,13 @@ function MealList({ totalMeals, deleteMeal }) {
     return (
         <table className="table mt-1">
             <tbody>
-            <tr>
+            <tr className="text-center">
                 <th>Id</th>
                 <th>Name</th>
                 <th>Calories</th>
+                <th>Protein</th>
+                <th>Carbs</th>
+                <th>Fat</th>
                 <th>Meal Type</th>
                 <th></th>
             </tr>
