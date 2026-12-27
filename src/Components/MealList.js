@@ -3,14 +3,14 @@ import MealItem from "./MealItem";
 function MealList({ totalMeals, deleteMeal }) {
     if (totalMeals.length === 0) {
         return (
-            <div className="d-flex justify-content-center align-items-center text-center w-100"
-                style={{ minHeight: "200px" }}>
+            <div className="empty-meals d-flex justify-content-center align-items-center text-center w-100">
                 <p className="mb-0 text-secondary">Meals list is empty</p>
             </div>
         )
     }
     return (
-        <table className="table mt-1">
+        <div className="table-responsive">
+        <table className="table modern-table mt-1">
             <tbody>
             <tr className="text-center">
                 <th>Id</th>
@@ -27,6 +27,7 @@ function MealList({ totalMeals, deleteMeal }) {
             ))}
             </tbody>
         </table>
+        </div>
     )
 }
 

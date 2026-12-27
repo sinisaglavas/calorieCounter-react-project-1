@@ -1,7 +1,7 @@
 
 function MealItem({ meal, deleteMeal }) {
     return(
-        <tr className="text-center">
+        <tr className="text-center meal-row">
             <td>{meal.id}</td>
             <td>{meal.name}</td>
             <td>{meal.calories}</td>
