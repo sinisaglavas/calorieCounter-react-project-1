@@ -1,54 +1,68 @@
 import { useState } from 'react';
-
+import foodOptions from "../data/foodOptions";
+import mealTypes from "../data/mealTypes";
 function MealForm({ onAddMeal, onError, onResetMeals }) {
-    const [meal, setMeal] = useState("");
-    const [calories, setCalories] = useState("");
     const [mealType, setMealType] = useState("");
+    const [selectedFoodId, setSelectedFoodId] = useState("");
 
     function addData(e) {
         e.preventDefault();
-        if (meal.trim() === "" || calories.trim() === "" || calories <= 0 || mealType === "") {
+        if (selectedFoodId === "" || mealType === "") {
             onError('The data has not been entered correctly!');
             return;
         }
 
-        const cleanMeal = meal.trim();
+        let selectedFood = foodOptions.find((food) =>
+            food.id === Number(selectedFoodId));
+
+        let selectedMealType = mealTypes.find(item =>
+            item.type === mealType);
 
         const id = Date.now();
 
         const newData = [{
             id: id,
-            name: cleanMeal,
-            calories: Number(calories),
-            mealType: mealType,
+            name: selectedFood.name,
+            calories: selectedFood.calories,
+            protein: selectedFood.protein,
+            carbs: selectedFood.carbs,
+            fat: selectedFood.fat,
+            mealType: selectedMealType.type,
         }];
 
         onAddMeal(newData);
 
-        setMeal("");
-        setCalories("");
+        setSelectedFoodId("");
         setMealType("");
     }
 
     return(
         <>
             <form onSubmit={addData}>
-                <label htmlFor="meal">Meal</label>
-                <input id="meal" className="form-control" type="text" value={meal} onInput={(e) => setMeal(e.currentTarget.value)} />
-                <label htmlFor="calories">Calories</label>
-                <input id="calories" className="form-control" type="number" value={calories} min="0" onInput={(e) => setCalories(e.currentTarget.value) } />
+                <label htmlFor="foodOptions">Food Options</label>
+                <select id="foodOptions" className="form-control" value={selectedFoodId}
+                        onChange={(e) => setSelectedFoodId(e.currentTarget.value)}>
+                    <option value="" disabled>Choose food...</option>
+                    {foodOptions.map((food) => (
+                        <option key={food.id} value={food.id}>
+                            {food.name}
+                        </option>
+                    ))}
+                </select>
                 <label htmlFor="mealType">Meal Type</label>
-                <select id="mealType" className="form-control" value={mealType} onChange={(e) => setMealType(e.currentTarget.value)} >
+                <select id="mealType" className="form-control" value={mealType}
+                        onChange={(e) => setMealType(e.currentTarget.value)} >
                     <option value="" disabled>Choose meal...</option>
-                    <option value="breakfast">Breakfast</option>
-                    <option value="lunch">Lunch</option>
-                    <option value="dinner">Dinner</option>
-                    <option value="snack">Snack</option>
+                    {mealTypes.map((meal) => (
+                        <option key={meal.type} value={meal.type}>
+                            {meal.label}
+                        </option>
+                    ))}
                 </select>
                 <button className="form-control mt-2 btn btn-secondary" type="submit">Add</button>
             </form>
 
-            <button className="form-control mt-4 btn btn-warning" type="button" onClick={onResetMeals}>New day</button>
+            <button className="form-control mt-4 mb-3 btn btn-warning" type="button" onClick={onResetMeals}>New day</button>
 
         </>
     )

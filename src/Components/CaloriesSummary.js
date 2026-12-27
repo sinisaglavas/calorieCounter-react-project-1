@@ -4,6 +4,13 @@ function CaloriesSummary({ totalCalories,  dailyGoal, remainingCalories, percent
 
     const [goalInput, setGoalInput] = useState(dailyGoal);
 
+    const progressWidth = Math.min(percentage, 100);
+    const progressColor = percentage >= 100
+        ? "bg-danger"
+        : percentage >= 75
+            ? "bg-warning"
+            : "bg-success";
+
     function handleSubmit(e) {
         e.preventDefault();
 
@@ -33,16 +40,29 @@ function CaloriesSummary({ totalCalories,  dailyGoal, remainingCalories, percent
                     </strong>
                 </div>
 
-                <div className="d-flex justify-content-between pt-2">
-                    <span>Progress</span>
-                    <strong>{percentage}%</strong>
+                <div className="pt-2">
+                    <div className="d-flex justify-content-between mb-1">
+                        <span>Progress</span>
+                        <strong>{percentage}%</strong>
+                    </div>
+                    <div className="progress rounded-pill shadow-sm" style={{ height: "24px" }}>
+                        <div
+                            className={`progress-bar ${progressColor} rounded-pill fw-semibold`}
+                            role="progressbar"
+                            style={{ width: `${progressWidth}%` }}
+                            aria-valuenow={progressWidth}
+                            aria-valuemin="0"
+                            aria-valuemax="100">{percentage}%
+                        </div>
+                    </div>
                 </div>
             </div>
             <div className="card-footer">
                 <form onSubmit={handleSubmit} className="m-1">
                     <div className="row">
                         <div className="col-8">
-                            <input value={goalInput} onChange={(e) => setGoalInput(e.currentTarget.value)} className="form-control" type="number"
+                            <input value={goalInput} onChange={(e) => setGoalInput(e.currentTarget.value)}
+                                   className="form-control" type="number"
                                    placeholder="Change Goal"/>
                         </div>
                         <div className="col">
@@ -54,7 +74,7 @@ function CaloriesSummary({ totalCalories,  dailyGoal, remainingCalories, percent
 
             </div>
         </div>
-)
+    )
 }
 
 export default CaloriesSummary;

@@ -1,16 +1,12 @@
 import { useState } from 'react';
 import 'bootstrap/dist/css/bootstrap.min.css';
+import './App.css';
 import MealForm from './Components/MealForm';
 import MealList from './Components/MealList';
 import CaloriesSummary from "./Components/CaloriesSummary";
 import MealTypeSummary from "./Components/MealTypeSummary";
-
-const mealTypes = [
-    { value: "breakfast", label: "Breakfast" },
-    { value: "lunch", label: "Lunch" },
-    { value: "dinner", label: "Dinner" },
-    { value: "snack", label: "Snack" },
-];
+import mealTypes from "./data/mealTypes";
+import MacroSummary from "./Components/MacroSummary";
 
 function App() {
     const [meals, setMeals] = useState([]);
@@ -33,10 +29,10 @@ function App() {
         return totalMealTypeCalories;
     }
 
-    const mealTypeCalories = mealTypes.map((type) => ({
-        value: type.value,
-        label: type.label,
-        calories: getMealTypeCalories(meals, type.value),
+    const mealTypeCalories = mealTypes.map((item) => ({
+        type: item.type,
+        label: item.label,
+        calories: getMealTypeCalories(meals, item.type),
     }));
 
     function handleDailyGoal(newDailyGoal){
@@ -76,51 +72,92 @@ function App() {
         setGoalError(message);
     }
 
+    function getTotalMacronutrients(meals) {
+
+        return meals.reduce((total, meal) => {
+            return {
+                protein: total.protein + (Number(meal.protein) || 0),
+                carbs: total.carbs + (Number(meal.carbs) || 0),
+                fat: total.fat + Number((meal.fat) || 0),
+            };
+        }, {protein: 0, carbs: 0, fat: 0});
+    }
+
+    const totalMacronutrients = getTotalMacronutrients(meals);
     const totalCalories = getTotalCalories(meals);
     const remainingCalories = dailyGoal - totalCalories;
     const percentage = dailyGoal > 0
         ? Math.round((totalCalories / dailyGoal) * 100) : 0;
 
     return (
-        <>
-            <div className="text-center mt-1">
-                <h4>Daily Calorie Counter</h4>
-                <hr/>
-            </div>
-            <div className="container">
-                <div className="row mt-3">
-                    <div className="col-md-8 border-end pe-4">
-                        <div className="row">
-                            <div className="col-md-4">
-                                <div className="text-center"><h6>Meal Form</h6></div>
-                                <MealForm onAddMeal={handleAddMeal} onError={handleMealError} onResetMeals={resetMeals}/>
-                                {mealError && <p className="text-danger">{mealError}</p>}
-                            </div>
-                            <div className="col-md">
-                                <div className="text-center"><h6>Meal List</h6></div>
-                                <MealList totalMeals={meals} deleteMeal={deleteMeal} />
-                            </div>
-                        </div>
+        <div className="app-shell">
+            <header className="app-header">
+                <div className="container-fluid app-container">
+                    <div>
+                        <p className="app-eyebrow">DAILY WELLNESS</p>
+                        <h1>Calorie Counter</h1>
+                        <p className="app-subtitle mb-0">Keep track of your meals and stay on target.</p>
                     </div>
-                    <div className="col-md ps-4">
-                        <div className="row">
-                            <div className="col-md">
-                                <div className="text-center"><h6>Meal Statistics</h6></div>
-                                <CaloriesSummary totalCalories={totalCalories} dailyGoal={dailyGoal}
-                                    remainingCalories={remainingCalories} percentage={percentage} onDailyGoalChange={handleDailyGoal}/>
-                                {goalError && <p className="text-danger">{goalError}</p>}
-                            </div>
-                        </div>
-                        <div className="row">
-                            <div className="col-md">
-                                <MealTypeSummary  mealTypeCalories={mealTypeCalories} />
-                            </div>
-                        </div>
+                    <div className="header-badge">
+                        <span className="header-badge-dot" />
+                        Today&apos;s overview
                     </div>
                 </div>
-            </div>
+            </header>
 
-        </>
+            <main className="container-fluid app-container py-4 py-lg-5">
+                <div className="row g-4 align-items-start">
+                    <div className="col-xl-8">
+                        <section className="workspace-panel">
+                            <div className="panel-heading">
+                                <div>
+                                    <p className="section-eyebrow mb-1">MEAL PLANNER</p>
+                                    <h2 className="mb-0">Build your day</h2>
+                                </div>
+                                <span className="meal-count-badge">{meals.length} {meals.length === 1 ? 'meal' : 'meals'}</span>
+                            </div>
+
+                            <div className="row g-4 p-3 p-lg-4">
+                                <div className="col-lg-4">
+                                    <div className="form-panel h-100">
+                                        <div className="panel-title-row">
+                                            <div className="panel-icon">+</div>
+                                            <h3 className="mb-0">Add a meal</h3>
+                                        </div>
+                                        <MealForm onAddMeal={handleAddMeal} onError={handleMealError} onResetMeals={resetMeals}/>
+                                        {mealError && <p className="alert alert-danger py-2 mt-3 mb-0">{mealError}</p>}
+                                    </div>
+                                </div>
+
+                                <div className="col-lg-8">
+                                    <div className="list-panel h-100">
+                                        <div className="panel-title-row">
+                                            <div className="panel-icon panel-icon-green">✓</div>
+                                            <h3 className="mb-0">Today&apos;s meals</h3>
+                                        </div>
+                                        <MealList totalMeals={meals} deleteMeal={deleteMeal} />
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+
+                    <div className="col-xl-4">
+                        <aside className="stats-column">
+                            <div className="section-heading">
+                                <p className="section-eyebrow mb-1">YOUR PROGRESS</p>
+                                <h2 className="mb-0">Daily statistics</h2>
+                            </div>
+                            <CaloriesSummary totalCalories={totalCalories} dailyGoal={dailyGoal}
+                                remainingCalories={remainingCalories} percentage={percentage} onDailyGoalChange={handleDailyGoal}/>
+                            {goalError && <p className="alert alert-danger py-2 mt-3 mb-0">{goalError}</p>}
+                            <MealTypeSummary mealTypeCalories={mealTypeCalories} />
+                            <MacroSummary totalMacronutrients={totalMacronutrients}/>
+                        </aside>
+                    </div>
+                </div>
+            </main>
+        </div>
     );
 }
 
